@@ -1,0 +1,108 @@
+models:
+  - name: stg_caract
+    description: One row per accident of Paris in 2024, typed.
+    columns:
+      - name: accident_id
+        data_tests: [unique, not_null]
+      - name: accident_date
+        data_tests: [not_null]
+      - name: heure
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+                quote: false
+      - name: dep
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["75"]
+      - name: arrondissement
+        description: 1 to 20. NULL when the raw INSEE code is the generic Paris code 75056.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: stg_lieux
+    description: One main road per accident (the raw file has several rows per accident).
+    columns:
+      - name: accident_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_caract')
+                field: accident_id
+
+  - name: stg_vehicules
+    description: One row per vehicle, with its travel mode.
+    columns:
+      - name: vehicule_id
+        data_tests: [unique, not_null]
+      - name: accident_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_caract')
+                field: accident_id
+      - name: catv
+        description: Vehicle category code; every code must exist in the ref_catv seed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('ref_catv')
+                field: catv
+
+  - name: stg_usagers
+    description: One row per person involved, typed and cleaned.
+    columns:
+      - name: usager_id
+        data_tests: [unique, not_null]
+      - name: accident_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_caract')
+                field: accident_id
+      - name: vehicule_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_vehicules')
+                field: vehicule_id
+      - name: grav
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: categorie_usager
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
+                quote: false
+      - name: annee_naissance
+        description: NULL when not filled in the raw file.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: usagers_enrichis
+    description: Person-level table joined with accident, vehicle and main road; basis of the gold layer.
+    columns:
+      - name: usager_id
+        data_tests: [unique, not_null]
+      - name: mode_usager
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Pieton", "Velo", "EDP", "2RM/3RM", "VL/VU", "PL/TC", "Autre"]
