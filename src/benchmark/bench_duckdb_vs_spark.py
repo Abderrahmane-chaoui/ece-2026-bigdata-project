@@ -39,6 +39,16 @@ group by 1 order by tbh desc
 """
 
 
+def a_cores() -> int:
+    """CPUs granted to the container (cgroup v2 cpu.max), not the node's os.cpu_count().
+    local[*] on Onyxia started 24 threads for 2 CPUs and froze the VSCode service."""
+    try:
+        quota, period = open("/sys/fs/cgroup/cpu.max").read().split()
+        return max(1, int(quota) // int(period))
+    except (OSError, ValueError):
+        return os.cpu_count() or 1
+
+
 def bench_duckdb(bucket: str, runs: int) -> list[float]:
     import duckdb
 
@@ -64,7 +74,7 @@ def bench_spark(bucket: str, runs: int) -> list[float]:
     times = []
     t0 = time.perf_counter()
     spark = (
-        SparkSession.builder.appName("bench-accidents").master("local[*]")
+        SparkSession.builder.appName("bench-accidents").master(f"local[{a_cores()}]")
         .config("spark.hadoop.fs.s3a.endpoint", f"https://{os.environ['AWS_S3_ENDPOINT']}")
         .config("spark.hadoop.fs.s3a.access.key", os.environ["AWS_ACCESS_KEY_ID"])
         .config("spark.hadoop.fs.s3a.secret.key", os.environ["AWS_SECRET_ACCESS_KEY"])
@@ -102,7 +112,7 @@ def main() -> None:
     a = p.parse_args()
     bucket = os.environ["BUCKET"]
 
-    print(f"bucket={bucket} runs={a.runs} cpu={os.cpu_count()}")
+    print(f"bucket={bucket} runs={a.runs} container_cpus={a_cores()}", flush=True)
     results = {"duckdb": bench_duckdb(bucket, a.runs), "spark": bench_spark(bucket, a.runs)}
     print(f"\n{'engine':8} {'cold (s)':>9} {'warm median (s)':>16}")
     for engine, t in results.items():
