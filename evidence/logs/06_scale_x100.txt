@@ -1,0 +1,38 @@
+┌───────────────────┬─────────┐
+│      metric       │  value  │
+│      varchar      │ varchar │
+├───────────────────┼─────────┤
+│ usagers x100 rows │ 913200  │
+└───────────────────┴─────────┘
+-- gold query on CSV x100
+┌─────────┬─────────┬───────┐
+│  mode   │ usagers │  tbh  │
+│ varchar │  int64  │ int64 │
+├─────────┼─────────┼───────┤
+│ 2RM/3RM │  196100 │ 15900 │
+│ Pieton  │  111200 │ 14800 │
+│ Velo    │  132600 │  6900 │
+│ VL/VU   │  405800 │  2700 │
+│ EDP     │   36600 │  2500 │
+│ PL/TC   │   27900 │   500 │
+│ Autre   │    3000 │     0 │
+└─────────┴─────────┴───────┘
+Run Time (s): real 2.380 user 3.916331 sys 0.136991
+-- gold query on Parquet x100
+┌─────────┬─────────┬───────┐
+│  mode   │ usagers │  tbh  │
+│ varchar │  int64  │ int64 │
+├─────────┼─────────┼───────┤
+│ 2RM/3RM │  196100 │ 15900 │
+│ Pieton  │  111200 │ 14800 │
+│ Velo    │  132600 │  6900 │
+│ VL/VU   │  405800 │  2700 │
+│ EDP     │   36600 │  2500 │
+│ PL/TC   │   27900 │   500 │
+│ Autre   │    3000 │     0 │
+└─────────┴─────────┴───────┘
+Run Time (s): real 0.223 user 0.362806 sys 0.028323
+-rw-r--r-- 1 onyxia users 75067K Nov 30 14:33 /tmp/usagers_x100.csv
+-rw-r--r-- 1 onyxia users  1786K Nov 30 14:33 /tmp/usagers_x100.parquet
+-rw-r--r-- 1 onyxia users 38535K Nov 30 14:33 /tmp/vehicules_x100.csv
+-rw-r--r-- 1 onyxia users   936K Nov 30 14:33 /tmp/vehicules_x100.parquet

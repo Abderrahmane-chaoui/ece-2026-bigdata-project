@@ -1,0 +1,17 @@
+=== 2026-11-30 14:26:54 CET | namespace=user-a-chaoui-ece | verify_results.py
+check                                        python  expected  result
+official accidents                             4191      4191  PASS
+official tues                                    31        31  PASS
+official hospitalises                           402       402  PASS
+official tbh                                    433       433  PASS
+official velo_tbh                                69        69  PASS
+gold 2RM/3RM (usagers, tues, tbh)          (1961, 12, 159) (1961, 12, 159)  PASS
+gold Autre (usagers, tues, tbh)            (30, 0, 0) (30, 0, 0)  PASS
+gold EDP (usagers, tues, tbh)              (366, 1, 25) (366, 1, 25)  PASS
+gold PL/TC (usagers, tues, tbh)            (279, 0, 5) (279, 0, 5)  PASS
+gold Pieton (usagers, tues, tbh)           (1112, 14, 148) (1112, 14, 148)  PASS
+gold VL/VU (usagers, tues, tbh)            (4058, 2, 27) (4058, 2, 27)  PASS
+gold Velo (usagers, tues, tbh)             (1326, 2, 69) (1326, 2, 69)  PASS
+
+official source: https://cdn.paris.fr/paris/2025/12/11/paris_ra2024-securite-des-deplacements-6-pages-09-12-copie-YPz3.pdf
+ALL CHECKS PASSED

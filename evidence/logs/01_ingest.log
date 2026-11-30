@@ -1,0 +1,37 @@
+=== 2026-11-30 14:23:15 CET | namespace=user-a-chaoui-ece | kubectl get job,pods
+NAME            STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES                  SELECTOR
+ingest-bronze   Complete   1/1           72s        73s   upload       amazon/aws-cli:latest   batch.kubernetes.io/controller-uid=a5379d12-f1cc-498b-8e92-8c0b1f9ae5e0
+NAME                  READY   STATUS      RESTARTS   AGE
+ingest-bronze-76jsg   0/1     Completed   0          73s
+=== 2026-11-30 14:23:16 CET | namespace=user-a-chaoui-ece | logs download (init container)
+caract    <- https://tabular-api.data.gouv.fr/api/resources/83f0fb0e-e0ef-47fe-93dd-9aaee851674a/data/csv/?dep__exact=75
+  4191 accidents
+lieux     <- 21 API calls, 6865 rows
+vehicules <- 21 API calls, 7093 rows
+usagers   <- 21 API calls, 9132 rows
+total raw size: 2049666 bytes (2.05 MB)
+=== 2026-11-30 14:23:16 CET | namespace=user-a-chaoui-ece | logs upload
+total 2024
+-rw-r--r-- 1 root root 401746 Nov 30 13:22 caract.csv
+-rw-r--r-- 1 root root 524882 Nov 30 13:22 lieux.csv
+-rw-r--r-- 1 root root   9847 Nov 30 13:22 manifest.json
+-rw-r--r-- 1 root root 748945 Nov 30 13:22 usagers.csv
+-rw-r--r-- 1 root root 374093 Nov 30 13:22 vehicules.csv
+Completed 392.3 KiB/392.3 KiB (1.3 MiB/s) with 1 file(s) remaining
+upload: ../data/caract.csv to s3://user-a-chaoui-ece/accidents/bronze/caract.csv
+Completed 512.6 KiB/512.6 KiB (1.8 MiB/s) with 1 file(s) remaining
+upload: ../data/lieux.csv to s3://user-a-chaoui-ece/accidents/bronze/lieux.csv
+Completed 365.3 KiB/365.3 KiB (2.0 MiB/s) with 1 file(s) remaining
+upload: ../data/vehicules.csv to s3://user-a-chaoui-ece/accidents/bronze/vehicules.csv
+Completed 731.4 KiB/731.4 KiB (2.0 MiB/s) with 1 file(s) remaining
+upload: ../data/usagers.csv to s3://user-a-chaoui-ece/accidents/bronze/usagers.csv
+Completed 9.6 KiB/9.6 KiB (64.5 KiB/s) with 1 file(s) remaining
+upload: ../data/manifest.json to s3://user-a-chaoui-ece/accidents/bronze/manifest.json
+2026-11-30 13:22:44  392.3 KiB accidents/bronze/caract.csv
+2026-11-30 13:22:49  512.6 KiB accidents/bronze/lieux.csv
+2026-11-30 13:23:06    9.6 KiB accidents/bronze/manifest.json
+2026-11-30 13:23:01  731.4 KiB accidents/bronze/usagers.csv
+2026-11-30 13:22:55  365.3 KiB accidents/bronze/vehicules.csv
+
+Total Objects: 5
+   Total Size: 2.0 MiB

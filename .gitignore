@@ -7,7 +7,7 @@ bronze_local/
 # dbt / DuckDB artefacts
 target/
 dbt_packages/
-logs/
+src/dbt_accidents/logs/
 *.duckdb
 *.duckdb.wal
 # Python

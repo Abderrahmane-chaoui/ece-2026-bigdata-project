@@ -1,0 +1,11 @@
+bucket=user-a-chaoui-ece runs=5 container_cpus=2
+duckdb result: [('2RM/3RM', 1961, 12, 159), ('Pieton', 1112, 14, 148), ('Velo', 1326, 2, 69), ('VL/VU', 4058, 2, 27), ('EDP', 366, 1, 25), ('PL/TC', 279, 0, 5), ('Autre', 30, 0, 0)]
+spark result: [('2RM/3RM', 1961, 12, 159), ('Pieton', 1112, 14, 148), ('Velo', 1326, 2, 69), ('VL/VU', 4058, 2, 27), ('EDP', 366, 1, 25), ('PL/TC', 279, 0, 5), ('Autre', 30, 0, 0)]
+
+engine    cold (s)  warm median (s)
+duckdb        0.68             0.64
+spark        31.59             3.27
+
+bronze CSV  :
+silver parq.:
+gold parq.  :

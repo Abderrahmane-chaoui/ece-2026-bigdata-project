@@ -1,0 +1,109 @@
+13:25:51  Running with dbt=1.12.7
+13:25:52  Registered adapter: duckdb=1.11.1
+13:25:53  Unable to do partial parsing because saved manifest not found. Starting full parse.
+13:25:58  Found 8 models, 33 data tests, 2 seeds, 4 sources, 515 macros
+13:25:58
+13:25:58  Concurrency: 4 threads (target='dev')
+13:25:58
+13:25:59  3 of 43 START seed file main_ref.ref_catv ...................................... [RUN]
+13:25:59  4 of 43 START seed file main_ref.ref_gravite ................................... [RUN]
+13:25:59  2 of 43 START sql external model main_silver.stg_lieux ......................... [RUN]
+13:25:59  1 of 43 START sql external model main_silver.stg_caract ........................ [RUN]
+13:26:00  3 of 43 OK loaded seed file main_ref.ref_catv .................................. [INSERT 31 in 1.22s]
+13:26:00  4 of 43 OK loaded seed file main_ref.ref_gravite ............................... [INSERT 4 in 1.22s]
+13:26:00  5 of 43 START sql external model main_silver.stg_vehicules ..................... [RUN]
+13:26:00  6 of 43 START sql external model main_silver.stg_usagers ....................... [RUN]
+13:26:01  1 of 43 OK created sql external model main_silver.stg_caract ................... [OK in 1.88s]
+13:26:01  2 of 43 OK created sql external model main_silver.stg_lieux .................... [OK in 1.89s]
+13:26:01  8 of 43 START test accepted_values_stg_caract_heure__False__0__1__2__3__4__5__6__7__8__9__10__11__12__13__14__15__16__17__18__19__20__21__22__23  [RUN]
+13:26:01  7 of 43 START test accepted_values_stg_caract_dep__75 .......................... [RUN]
+13:26:01  5 of 43 OK created sql external model main_silver.stg_vehicules ................ [OK in 1.09s]
+13:26:01  9 of 43 START test not_null_stg_caract_accident_date ........................... [RUN]
+13:26:02  8 of 43 PASS accepted_values_stg_caract_heure__False__0__1__2__3__4__5__6__7__8__9__10__11__12__13__14__15__16__17__18__19__20__21__22__23  [PASS in 0.62s]
+13:26:02  10 of 43 START test not_null_stg_caract_accident_id ............................ [RUN]
+13:26:02  7 of 43 PASS accepted_values_stg_caract_dep__75 ................................ [PASS in 0.61s]
+13:26:02  11 of 43 START test not_null_stg_caract_arrondissement ......................... [RUN]
+13:26:02  9 of 43 PASS not_null_stg_caract_accident_date ................................. [PASS in 0.30s]
+13:26:02  10 of 43 PASS not_null_stg_caract_accident_id .................................. [PASS in 0.17s]
+13:26:02  12 of 43 START test not_null_stg_caract_heure .................................. [RUN]
+13:26:02  13 of 43 START test unique_stg_caract_accident_id .............................. [RUN]
+13:26:02  6 of 43 OK created sql external model main_silver.stg_usagers .................. [OK in 1.54s]
+13:26:02  14 of 43 START test not_null_stg_lieux_accident_id ............................. [RUN]
+13:26:02  11 of 43 WARN 1 not_null_stg_caract_arrondissement ............................. [WARN 1 in 0.33s]
+13:26:02  15 of 43 START test relationships_stg_lieux_accident_id__accident_id__ref_stg_caract_  [RUN]
+13:26:02  12 of 43 PASS not_null_stg_caract_heure ........................................ [PASS in 0.40s]
+13:26:02  16 of 43 START test unique_stg_lieux_accident_id ............................... [RUN]
+13:26:02  14 of 43 PASS not_null_stg_lieux_accident_id ................................... [PASS in 0.28s]
+13:26:02  17 of 43 START test not_null_stg_vehicules_accident_id ......................... [RUN]
+13:26:02  13 of 43 PASS unique_stg_caract_accident_id .................................... [PASS in 0.49s]
+13:26:02  18 of 43 START test not_null_stg_vehicules_vehicule_id ......................... [RUN]
+13:26:02  15 of 43 PASS relationships_stg_lieux_accident_id__accident_id__ref_stg_caract_  [PASS in 0.45s]
+13:26:02  19 of 43 START test relationships_stg_vehicules_accident_id__accident_id__ref_stg_caract_  [RUN]
+13:26:03  16 of 43 PASS unique_stg_lieux_accident_id ..................................... [PASS in 0.42s]
+13:26:03  17 of 43 PASS not_null_stg_vehicules_accident_id ............................... [PASS in 0.38s]
+13:26:03  20 of 43 START test relationships_stg_vehicules_catv__catv__ref_ref_catv_ ...... [RUN]
+13:26:03  21 of 43 START test unique_stg_vehicules_vehicule_id ........................... [RUN]
+13:26:03  18 of 43 PASS not_null_stg_vehicules_vehicule_id ............................... [PASS in 0.36s]
+13:26:03  22 of 43 START test accepted_values_stg_usagers_categorie_usager__False__1__2__3  [RUN]
+13:26:03  19 of 43 PASS relationships_stg_vehicules_accident_id__accident_id__ref_stg_caract_  [PASS in 0.34s]
+13:26:03  23 of 43 START test accepted_values_stg_usagers_grav__False__1__2__3__4 ........ [RUN]
+13:26:03  20 of 43 PASS relationships_stg_vehicules_catv__catv__ref_ref_catv_ ............ [PASS in 0.32s]
+13:26:03  24 of 43 START test assert_official_paris_2024_totals .......................... [RUN]
+13:26:03  21 of 43 PASS unique_stg_vehicules_vehicule_id ................................. [PASS in 0.32s]
+13:26:03  22 of 43 PASS accepted_values_stg_usagers_categorie_usager__False__1__2__3 ..... [PASS in 0.23s]
+13:26:03  25 of 43 START test not_null_stg_usagers_accident_id ........................... [RUN]
+13:26:03  26 of 43 START test not_null_stg_usagers_annee_naissance ....................... [RUN]
+13:26:03  23 of 43 PASS accepted_values_stg_usagers_grav__False__1__2__3__4 .............. [PASS in 0.25s]
+13:26:03  27 of 43 START test not_null_stg_usagers_grav .................................. [RUN]
+13:26:03  24 of 43 PASS assert_official_paris_2024_totals ................................ [PASS in 0.35s]
+13:26:03  28 of 43 START test not_null_stg_usagers_usager_id ............................. [RUN]
+13:26:03  25 of 43 PASS not_null_stg_usagers_accident_id ................................. [PASS in 0.36s]
+13:26:03  26 of 43 WARN 380 not_null_stg_usagers_annee_naissance ......................... [WARN 380 in 0.38s]
+13:26:03  29 of 43 START test relationships_stg_usagers_accident_id__accident_id__ref_stg_caract_  [RUN]
+13:26:03  30 of 43 START test relationships_stg_usagers_vehicule_id__vehicule_id__ref_stg_vehicules_  [RUN]
+13:26:03  27 of 43 PASS not_null_stg_usagers_grav ........................................ [PASS in 0.32s]
+13:26:04  31 of 43 START test unique_stg_usagers_usager_id ............................... [RUN]
+13:26:04  28 of 43 PASS not_null_stg_usagers_usager_id ................................... [PASS in 0.41s]
+13:26:04  29 of 43 PASS relationships_stg_usagers_accident_id__accident_id__ref_stg_caract_  [PASS in 0.39s]
+13:26:04  31 of 43 PASS unique_stg_usagers_usager_id ..................................... [PASS in 0.30s]
+13:26:04  30 of 43 PASS relationships_stg_usagers_vehicule_id__vehicule_id__ref_stg_vehicules_  [PASS in 0.41s]
+13:26:04  32 of 43 START sql external model main_silver.usagers_enrichis ................. [RUN]
+13:26:04  32 of 43 OK created sql external model main_silver.usagers_enrichis ............ [OK in 0.34s]
+13:26:04  33 of 43 START test accepted_values_usagers_enrichis_mode_usager__Pieton__Velo__EDP__2RM_3RM__VL_VU__PL_TC__Autre  [RUN]
+13:26:04  34 of 43 START test not_null_usagers_enrichis_mode_usager ...................... [RUN]
+13:26:04  35 of 43 START test not_null_usagers_enrichis_usager_id ........................ [RUN]
+13:26:04  36 of 43 START test unique_usagers_enrichis_usager_id .......................... [RUN]
+13:26:05  35 of 43 PASS not_null_usagers_enrichis_usager_id .............................. [PASS in 0.38s]
+13:26:05  33 of 43 PASS accepted_values_usagers_enrichis_mode_usager__Pieton__Velo__EDP__2RM_3RM__VL_VU__PL_TC__Autre  [PASS in 0.42s]
+13:26:05  36 of 43 PASS unique_usagers_enrichis_usager_id ................................ [PASS in 0.41s]
+13:26:05  34 of 43 PASS not_null_usagers_enrichis_mode_usager ............................ [PASS in 0.44s]
+13:26:05  39 of 43 START sql external model main_gold.gold_victimes_par_mode ............. [RUN]
+13:26:05  38 of 43 START sql external model main_gold.gold_tbh_par_tranche_horaire ....... [RUN]
+13:26:05  37 of 43 START sql external model main_gold.gold_accidents_par_arrondissement .. [RUN]
+13:26:05  38 of 43 OK created sql external model main_gold.gold_tbh_par_tranche_horaire .. [OK in 0.61s]
+13:26:05  37 of 43 OK created sql external model main_gold.gold_accidents_par_arrondissement  [OK in 0.65s]
+13:26:05  40 of 43 START test unique_gold_accidents_par_arrondissement_arrondissement .... [RUN]
+13:26:05  39 of 43 OK created sql external model main_gold.gold_victimes_par_mode ........ [OK in 0.68s]
+13:26:05  41 of 43 START test assert_gold_totals_match_silver ............................ [RUN]
+13:26:05  42 of 43 START test not_null_gold_victimes_par_mode_mode_usager ................ [RUN]
+13:26:05  43 of 43 START test unique_gold_victimes_par_mode_mode_usager .................. [RUN]
+13:26:06  40 of 43 PASS unique_gold_accidents_par_arrondissement_arrondissement .......... [PASS in 0.31s]
+13:26:06  43 of 43 PASS unique_gold_victimes_par_mode_mode_usager ........................ [PASS in 0.30s]
+13:26:06  42 of 43 PASS not_null_gold_victimes_par_mode_mode_usager ...................... [PASS in 0.32s]
+13:26:06  41 of 43 PASS assert_gold_totals_match_silver .................................. [PASS in 0.33s]
+13:26:06
+13:26:06  Finished running 8 external models, 2 seeds, 33 data tests in 0 hours 0 minutes and 7.73 seconds (7.73s).
+13:26:06
+13:26:06  Completed with 2 warnings:
+13:26:06
+13:26:06  [WARNING]: in test not_null_stg_caract_arrondissement (models/silver/silver.yml)
+13:26:06  [WARNING]: Got 1 result, configured to warn if != 0
+13:26:06
+13:26:06    compiled code at target/compiled/accidents/models/silver/silver.yml/not_null_stg_caract_arrondissement.sql
+13:26:06
+13:26:06  [WARNING]: in test not_null_stg_usagers_annee_naissance (models/silver/silver.yml)
+13:26:06  [WARNING]: Got 380 results, configured to warn if != 0
+13:26:06
+13:26:06    compiled code at target/compiled/accidents/models/silver/silver.yml/not_null_stg_usagers_annee_naissance.sql
+13:26:06
+13:26:06  Done. PASS=41 WARN=2 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=43
