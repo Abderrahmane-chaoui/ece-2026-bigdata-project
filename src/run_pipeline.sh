@@ -9,6 +9,16 @@
 set -euo pipefail
 
 STEP="${1:-all}"
+# The AWS "default" profile lives in $HOME, which is lost when the Onyxia service restarts:
+# rebuild it from the AWS_* variables injected by Onyxia when it is missing.
+if ! aws configure list --profile default >/dev/null 2>&1; then
+  for k in aws_access_key_id aws_secret_access_key aws_session_token; do
+    aws configure set "$k" "$(printenv "${k^^}")" --profile default
+  done
+  aws configure set region "${AWS_DEFAULT_REGION:-us-east-1}" --profile default
+  aws configure set endpoint_url "https://$AWS_S3_ENDPOINT" --profile default
+fi
+export AWS_PAGER=""
 export LAB_BUCKET_NAME="${LAB_BUCKET_NAME:-$KUBERNETES_NAMESPACE}"
 export LAKE_ROOT="s3://$LAB_BUCKET_NAME/accidents"
 export S3_ENDPOINT_URL=$(aws configure get endpoint_url --profile default || echo "https://$AWS_S3_ENDPOINT")
