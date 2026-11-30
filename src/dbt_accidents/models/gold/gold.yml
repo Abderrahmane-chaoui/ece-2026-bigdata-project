@@ -1,0 +1,14 @@
+models:
+  - name: gold_victimes_par_mode
+    description: Casualties per travel mode, with the severity rate (killed + hospitalised / involved).
+    columns:
+      - name: mode_usager
+        data_tests: [unique, not_null]
+  - name: gold_tbh_par_tranche_horaire
+    description: Killed and hospitalised people per time slot and travel mode.
+  - name: gold_accidents_par_arrondissement
+    description: Accidents and serious casualties per arrondissement.
+    columns:
+      - name: arrondissement
+        data_tests:
+          - unique
