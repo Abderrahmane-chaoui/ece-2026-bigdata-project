@@ -1,32 +1,32 @@
 catv,mode,libelle
-0,Autre,Indeterminable
-1,Velo,Bicyclette
-2,2RM/3RM,Cyclomoteur <50cm3
-3,VL/VU,Voiturette
-7,VL/VU,VL seul
-10,VL/VU,VU seul 1.5T <= PTAC <= 3.5T
-13,PL/TC,PL seul 3.5T < PTCA <= 7.5T
-14,PL/TC,PL seul > 7.5T
-15,PL/TC,PL > 3.5T + remorque
-16,PL/TC,Tracteur routier seul
-17,PL/TC,Tracteur routier + semi-remorque
-20,Autre,Engin special
-21,Autre,Tracteur agricole
+0,Autre,Undeterminable
+1,Velo,Bicycle
+2,2RM/3RM,Moped < 50 cm3
+3,VL/VU,Microcar
+7,VL/VU,Passenger car
+10,VL/VU,Light commercial vehicle 1.5-3.5 t
+13,PL/TC,Truck 3.5-7.5 t
+14,PL/TC,Truck > 7.5 t
+15,PL/TC,Truck > 3.5 t with trailer
+16,PL/TC,Road tractor alone
+17,PL/TC,Road tractor with semi-trailer
+20,Autre,Special vehicle
+21,Autre,Agricultural tractor
 30,2RM/3RM,Scooter < 50 cm3
-31,2RM/3RM,Motocyclette > 50 cm3 et <= 125 cm3
-32,2RM/3RM,Scooter > 50 cm3 et <= 125 cm3
-33,2RM/3RM,Motocyclette > 125 cm3
+31,2RM/3RM,Motorcycle 50-125 cm3
+32,2RM/3RM,Scooter 50-125 cm3
+33,2RM/3RM,Motorcycle > 125 cm3
 34,2RM/3RM,Scooter > 125 cm3
-35,Autre,Quad leger <= 50 cm3
-36,Autre,Quad lourd > 50 cm3
-37,PL/TC,Autobus
-38,PL/TC,Autocar
+35,Autre,Light quad <= 50 cm3
+36,Autre,Heavy quad > 50 cm3
+37,PL/TC,Bus
+38,PL/TC,Coach
 39,PL/TC,Train
 40,PL/TC,Tramway
-41,2RM/3RM,3RM <= 50 cm3
-42,2RM/3RM,3RM > 50 cm3 <= 125 cm3
-43,2RM/3RM,3RM > 125 cm3
-50,EDP,EDP a moteur
-60,EDP,EDP sans moteur
-80,Velo,VAE
-99,Autre,Autre vehicule
+41,2RM/3RM,Three-wheeler <= 50 cm3
+42,2RM/3RM,Three-wheeler 50-125 cm3
+43,2RM/3RM,Three-wheeler > 125 cm3
+50,EDP,Motorised personal transporter (e-scooter)
+60,EDP,Non-motorised personal transporter
+80,Velo,E-bike
+99,Autre,Other vehicle
