@@ -33,7 +33,7 @@ spec:
           command: ["python", "/scripts/download_baac.py", "--dep", "75", "--out", "/data"]
           resources:
             requests: { cpu: 100m, memory: 128Mi }
-            limits: { memory: 256Mi }
+            limits: { cpu: 500m, memory: 256Mi }
           volumeMounts:
             - { name: scripts, mountPath: /scripts, readOnly: true }
             - { name: data, mountPath: /data }
@@ -56,7 +56,7 @@ spec:
             - secretRef: { name: s3-credentials }
           resources:
             requests: { cpu: 100m, memory: 128Mi }
-            limits: { memory: 256Mi }
+            limits: { cpu: 500m, memory: 256Mi }
           volumeMounts:
             - { name: data, mountPath: /data, readOnly: true }
       volumes:
