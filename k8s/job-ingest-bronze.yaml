@@ -1,0 +1,66 @@
+# Bronze ingestion Job: downloads the raw BAAC 2024 Paris extract from data.gouv.fr
+# and uploads it, untouched, to s3://$LAB_BUCKET_NAME/accidents/bronze/.
+#
+# Prerequisites (see README):
+#   - ConfigMap ingest-script : the Python script (src/ingest/download_baac.py)
+#   - ConfigMap s3-config     : AWS_ENDPOINT_URL, AWS_DEFAULT_REGION, LAB_BUCKET_NAME
+#   - Secret    s3-credentials: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN
+#
+# Two containers share an emptyDir volume:
+#   1. download (init) : python image, standard library only, writes the CSV files
+#   2. upload          : official AWS CLI image, copies them to the bronze prefix
+# Re-running the Job overwrites the same keys: the ingestion is idempotent.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest-bronze
+  labels:
+    app: accidents-pipeline
+    layer: bronze
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: accidents-pipeline
+        layer: bronze
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: download
+          image: python:3.13-slim
+          command: ["python", "/scripts/download_baac.py", "--dep", "75", "--out", "/data"]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - { name: scripts, mountPath: /scripts, readOnly: true }
+            - { name: data, mountPath: /data }
+      containers:
+        - name: upload
+          image: amazon/aws-cli:latest
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              ls -l /data
+              for f in caract lieux vehicules usagers; do
+                aws s3 cp "/data/$f.csv" "s3://$LAB_BUCKET_NAME/accidents/bronze/$f.csv" \
+                  --metadata "source=tabular-api.data.gouv.fr,year=2024,dep=75"
+              done
+              aws s3 cp /data/manifest.json "s3://$LAB_BUCKET_NAME/accidents/bronze/manifest.json"
+              aws s3 ls "s3://$LAB_BUCKET_NAME/accidents/bronze/" --recursive --human-readable --summarize
+          envFrom:
+            - configMapRef: { name: s3-config }
+            - secretRef: { name: s3-credentials }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - { name: data, mountPath: /data, readOnly: true }
+      volumes:
+        - name: scripts
+          configMap: { name: ingest-script }
+        - name: data
+          emptyDir: {}
