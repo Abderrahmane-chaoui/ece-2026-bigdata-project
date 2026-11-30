@@ -1,0 +1,11 @@
+# No credential here: on Onyxia, DuckDB loads the persistent `s3_onyxia_connection`
+# secret created by the service (see course module 4, "S3 configuration").
+accidents:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: accidents.duckdb
+      threads: 4
+      settings:
+        TimeZone: UTC

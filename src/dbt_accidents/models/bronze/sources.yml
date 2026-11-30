@@ -1,0 +1,18 @@
+sources:
+  - name: bronze
+    description: >
+      Raw BAAC 2024 extract (accidents of Paris, dep 75) uploaded to S3 by the
+      ingest-bronze Kubernetes Job. Read as text (all_varchar) so that typing and
+      cleaning are explicit in the silver layer.
+    config:
+      meta:
+        external_location: "read_csv('{{ env_var('LAKE_ROOT') }}/bronze/{name}.csv', header = true, all_varchar = true, strict_mode = false)"
+    tables:
+      - name: caract
+        description: One row per accident (date, time, location, light, weather, collision type).
+      - name: lieux
+        description: Road(s) involved in the accident. Several rows per accident are possible.
+      - name: vehicules
+        description: One row per vehicle involved.
+      - name: usagers
+        description: One row per person involved (driver, passenger, pedestrian) with injury severity.

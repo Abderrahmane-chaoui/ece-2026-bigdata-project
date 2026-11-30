@@ -1,0 +1,39 @@
+name: accidents
+version: "1.0.0"
+profile: accidents
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+# Silver and gold are written as Parquet files on S3 (dbt-duckdb "external"
+# materialization), under $LAKE_ROOT/silver/ and $LAKE_ROOT/gold/.
+models:
+  accidents:
+    silver:
+      +materialized: external
+      +format: parquet
+      +schema: silver
+    gold:
+      +materialized: external
+      +format: parquet
+      +schema: gold
+
+seeds:
+  accidents:
+    +schema: ref
+    ref_catv:
+      +column_types:
+        catv: integer
+        mode: varchar
+        libelle: varchar
+    ref_gravite:
+      +column_types:
+        grav: integer
+        gravite: varchar
