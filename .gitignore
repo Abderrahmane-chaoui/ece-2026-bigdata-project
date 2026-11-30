@@ -1,0 +1,18 @@
+# Data is stored on S3, never in Git
+*.csv
+!src/dbt_accidents/seeds/*.csv
+*.parquet
+data/
+bronze_local/
+# dbt / DuckDB artefacts
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+# Python
+.venv/
+__pycache__/
+# Credentials
+s3.env
+*.env

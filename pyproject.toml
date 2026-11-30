@@ -1,0 +1,17 @@
+[project]
+name = "accidents-paris-pipeline"
+version = "1.0.0"
+description = "Big Data project ECE 2026 - medallion pipeline on Onyxia (S3, Kubernetes Job, dbt + DuckDB) over the BAAC 2024 road accidents of Paris"
+readme = "README.md"
+authors = [
+    { name = "Abderrahmane CHAOUI" },
+    { name = "Daniyl CHUVATIN" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-duckdb>=1.9",
+    "duckdb>=1.2",
+]
+
+[dependency-groups]
+bench = ["pyspark>=4.0"]
