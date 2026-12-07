@@ -32,8 +32,9 @@ Each step is idempotent and can be run alone:
 1. `bash src/run_pipeline.sh ingest` – creates the `ingest-script` and `s3-config` ConfigMaps and the `s3-credentials` Secret, then runs `k8s/job-ingest-bronze.yaml` (Python init container downloads, AWS CLI container uploads to `bronze/`). Follow-up: `kubectl get job ingest-bronze`, `kubectl logs job/ingest-bronze -c download`.
 2. `bash src/run_pipeline.sh transform` – `dbt build` in `src/dbt_accidents` (seeds, silver and gold models written as Parquet on S3, 43 tests). Requires `LAKE_ROOT=s3://$KUBERNETES_NAMESPACE/accidents` (set by the script).
 3. `bash src/run_pipeline.sh verify` – independent recomputation in plain Python on the raw CSV (`src/verify/verify_results.py`) compared with the gold tables and the official figures; exit code 1 on any mismatch.
-4. Report measurements: `BUCKET=$KUBERNETES_NAMESPACE python3 src/benchmark/bench_duckdb_vs_spark.py --runs 5` (system Python of the image: PySpark + S3A jars), `duckdb -c ".read src/benchmark/scale_x100.sql"`; data quality: `src/verify/data_quality_report.sql`.
+4. Report measurements: `BUCKET=$KUBERNETES_NAMESPACE python3 src/benchmark/bench_duckdb_vs_spark.py --runs 5` (system Python of the image: PySpark + S3A jars), `duckdb -c ".read src/benchmark/scale_x100.sql"`; data quality: `src/verify/data_quality_report.sql`; night-time share of KSI per mode: `uv run dbt compile --select part_de_nuit_par_mode` in `src/dbt_accidents`, then run the compiled SQL with `duckdb`.
+5. Unit tests of the verification script (no S3 needed): `python3 -m unittest discover -s src/verify -v`.
 
 **Restart on failure**: `ExpiredToken` / `InvalidAccessKeyId` → restart the Onyxia service (temporary tokens), recreate the AWS profile, rerun the step; failed Job → `kubectl describe job ingest-bronze`, then rerun `ingest` (the Job is deleted and recreated); one dbt model → `uv run dbt build --select <model>+`. Execution traces: `evidence/logs/`; screenshots: `evidence/01_…` to `evidence/10_…`.
 
-Layout: `src/` (ingestion, dbt project, verification, benchmarks, orchestration) · `k8s/` (Job manifest) · `evidence/` (screenshots and logs).
+Layout: `src/` (ingestion, dbt project and analyses, verification and its unit tests, benchmarks, orchestration) · `k8s/` (Job manifest) · `evidence/` (screenshots and logs).
