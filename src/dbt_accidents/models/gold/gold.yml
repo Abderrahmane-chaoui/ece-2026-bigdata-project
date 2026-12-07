@@ -3,12 +3,53 @@ models:
     description: Casualties per travel mode, with the severity rate (killed + hospitalised / involved).
     columns:
       - name: mode_usager
+        description: Travel mode of the person (Pieton, Velo, EDP, 2RM/3RM, VL/VU, PL/TC, Autre), from the ref_catv seed.
         data_tests: [unique, not_null]
+      - name: usagers_impliques
+        description: Number of people involved in an accident (all severities).
+      - name: tues
+        description: Killed within 30 days (grav = 2).
+      - name: blesses_hospitalises
+        description: Hospitalised more than 24 hours (grav = 3).
+      - name: blesses_legers
+        description: Slightly injured (grav = 4).
+      - name: indemnes
+        description: Unhurt (grav = 1).
+      - name: tues_ou_hospitalises
+        description: KSI = killed or hospitalised (grav in 2, 3).
+      - name: taux_gravite_pct
+        description: KSI / people involved, in percent.
+      - name: part_des_tues_pct
+        description: Share of all people killed in Paris, in percent.
+      - name: part_des_tbh_pct
+        description: Share of all KSI in Paris, in percent.
   - name: gold_tbh_par_tranche_horaire
     description: Killed and hospitalised people per time slot and travel mode.
+    columns:
+      - name: tranche_horaire
+        description: Time slot of the accident (from the hrmn field of caract).
+      - name: mode_usager
+        description: Travel mode of the person.
+      - name: tues_ou_hospitalises
+        description: KSI in this time slot and mode.
+      - name: tues
+        description: Killed in this time slot and mode.
+      - name: dont_de_nuit
+        description: KSI with night lighting conditions (lum in 3, 4, 5).
   - name: gold_accidents_par_arrondissement
     description: Accidents and serious casualties per arrondissement.
     columns:
       - name: arrondissement
+        description: 1 to 20; NULL for the accident coded with the generic Paris INSEE code 75056.
         data_tests:
           - unique
+      - name: accidents
+        description: Number of accidents in the arrondissement.
+      - name: tues_ou_hospitalises
+        description: KSI in the arrondissement.
+      - name: tues
+        description: Killed in the arrondissement.
+      - name: pietons_tbh
+        description: Pedestrians killed or hospitalised.
+      - name: tbh_pour_100_accidents
+        description: KSI per 100 accidents.
