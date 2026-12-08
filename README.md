@@ -1,6 +1,6 @@
 # Big Data project – Road accidents in Paris (2024)
 
-**Authors**: CHAOUI Abderrahmane – CHUVATIN Daniyl (ECE, Big Data 2026, group Gr05)
+**Authors**: CHAOUI Abderrahmane – CHUVATIN Daniyl (ECE, Big Data 2026)
 
 **Prerequisites**: Onyxia `vscode-pyspark` service with the Kubernetes admin role (`kubectl auth can-i create jobs` → `yes`), personal S3 bucket `user-<onyxia-id>` (ours: `user-a-chaoui-ece`), `uv`, `aws` CLI, `duckdb` (all in the image), outbound Internet access from the cluster (data.gouv.fr API).
 
